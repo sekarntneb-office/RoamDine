@@ -22,6 +22,19 @@ app.use(['/api/restaurants', '/api/bookings'], async (req, res, next) => {
 app.use('/api/auth', authR);
 app.use('/api/owner', ownerR);
 app.use('/api/admin', adminR);
+app.get("/", (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: "RoamDine Backend is Working!"
+  });
+});
+
+app.get("/api/health", (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: "API is Working!"
+  });
+});
 app.use('/api', publicR);
 
 app.use((err, req, res, next) => {
