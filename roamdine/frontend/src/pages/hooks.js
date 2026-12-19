@@ -13,8 +13,12 @@ export function useRestaurants(params) {
   useEffect(() => {
     let live = true;
     setLoading(true);
-
-    api.get('/restaurants', {
+    if (!origin) {
+  setList([]);
+  setLoading(false);
+  return;
+}
+        api.get('/restaurants', {
       params: {
         ...params,
         lat: origin.lat,
