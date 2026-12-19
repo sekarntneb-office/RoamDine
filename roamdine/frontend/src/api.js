@@ -1,5 +1,10 @@
 import axios from 'axios';
-const api = axios.create({ baseURL: import.meta.env.VITE_API_URL || '/api' });
-api.interceptors.request.use((c) => { const t = localStorage.getItem('token'); if (t) c.headers.Authorization = 'Bearer ' + t; return c; });
-export const err = (e) => e.response?.data?.message || e.message || 'Something went wrong';
+
+const api = axios.create({
+  baseURL: import.meta.env.VITE_API_URL + '/api'
+});
+
+export const err = (e) =>
+  e.response?.data?.message || e.message || 'Something went wrong';
+
 export default api;
