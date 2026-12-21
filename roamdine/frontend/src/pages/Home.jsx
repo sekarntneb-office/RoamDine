@@ -35,11 +35,11 @@ export default function Home() {
 
       <section className="section"><div className="row between"><h2>Featured Restaurants & Cafes</h2><div className="row"><div className="chips">{[['', 'All'], ['restaurant', '🍽️ Restaurants'], ['cafe', '☕ Cafes']].map(([v, l]) => <span key={v} className={'chip ' + (ft === v ? 'on' : '')} onClick={() => setFt(v)}>{l}</span>)}</div><Link className="btn sm" to="/explore">View all →</Link></div></div></section>
         <div className="grid g3">{list.slice(0, 6).map((r) => <RestaurantCard key={r._id} r={r} />)}</div>
-      {loading ? (
+      {/* {loading ? (
   <p className="muted">Loading restaurants...</p>
 ) : !list.length ? (
   <p className="muted">No restaurants found in Madurai.</p>
-) : null}
+) : null} */}
       <section className="section"><h2>Why RoamDine?</h2>
         <div className="grid g2">{[['📍', 'Find nearby restaurants', 'We use your live location to show the closest places with distance and travel time.'], ['🪑', 'Easy table booking', 'Pick date, time and guests, then choose your exact table from the seating blueprint.'], ['⚡', 'Real-time availability', 'See free slots, menu, desserts, soft drinks and fresh juices before you go.']].map(([i, t, d]) => <div key={t} className="card feature"><div className="ic">{i}</div><div><h3>{t}</h3><span className="muted">{d}</span></div></div>)}</div>
       </section>
