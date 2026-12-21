@@ -36,7 +36,7 @@ export default function Home() {
       <section className="section"><div className="row between"><h2>Featured Restaurants & Cafes</h2><div className="row"><div className="chips">{[['', 'All'], ['restaurant', '🍽️ Restaurants'], ['cafe', '☕ Cafes']].map(([v, l]) => <span key={v} className={'chip ' + (ft === v ? 'on' : '')} onClick={() => setFt(v)}>{l}</span>)}</div><Link className="btn sm" to="/explore">View all →</Link></div></div></section>
         <div className="grid g3">{list.slice(0, 6).map((r) => <RestaurantCard key={r._id} r={r} />)}</div>
       {/* {loading ? (
-  <p className="muted">Loading restaurants...</p>
+  <p className="muted">Loading restaurants</p>
 ) : !list.length ? (
   <p className="muted">No restaurants found in Madurai.</p>
 ) : null} */}
