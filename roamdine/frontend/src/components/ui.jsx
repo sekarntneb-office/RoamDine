@@ -54,7 +54,8 @@ export function Panel({ base, items, search, children }) {
       <div className="main">
         <div className="top">
           <button className="btn sm burger" onClick={() => setOpen(!open)}>☰</button>
-          {search && <input className="search" placeholder="Search users, restaurants, bookings…" onKeyDown={(e) => e.key === 'Enter' && nav(`${base}/${e.target.value.match(/^RD/i) ? 'bookings' : 'restaurants'}?q=${encodeURIComponent(e.target.value)}`)} />}
+          
+          {/* {search && <input className="search" placeholder="Search users, restaurants, bookings…" onKeyDown={(e) => e.key === 'Enter' && nav(`${base}/${e.target.value.match(/^RD/i) ? 'bookings' : 'restaurants'}?q=${encodeURIComponent(e.target.value)}`)} />} */}
           <span className="grow" />
           {search && <span title="Notifications" style={{ fontSize: '1.3rem', position: 'relative' }}>🔔<i style={{ position: 'absolute', right: -2, top: 0, width: 9, height: 9, background: 'var(--bad)', borderRadius: '50%' }} /></span>}
           <Link to={base + '/profile'} className="row"><b>{user?.name}</b><span className="badge">{user?.role}</span></Link>

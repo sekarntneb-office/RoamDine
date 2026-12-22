@@ -8,7 +8,7 @@ import { useRestaurants } from './hooks';
 const CATS = [['Indian', 'indian'], ['Chinese', 'chinese'], ['Italian', 'italian'], ['Fast Food', 'fastfood'], ['South Indian', 'southindian']];
 export default function Home() {
   const nav = useNavigate(), [hq, setHq] = useState(''), [f, setF] = useState({ area: '', q: '', cuisine: '' });
-  const [ft, setFt] = useState(''), { list } = useRestaurants({ sort: 'rating', limit: 6, type: ft });
+  const [ft, setFt] = useState(''), { list, loading } = useRestaurants({ sort: 'rating', limit: 6, type: ft });
   const go = (p) => nav('/explore?' + new URLSearchParams(Object.fromEntries(Object.entries(p).filter(([, v]) => v))));
   return (<>
     <div className="wrap">
@@ -34,12 +34,12 @@ export default function Home() {
       </section>
 
       <section className="section"><div className="row between"><h2>Featured Restaurants & Cafes</h2><div className="row"><div className="chips">{[['', 'All'], ['restaurant', '🍽️ Restaurants'], ['cafe', '☕ Cafes']].map(([v, l]) => <span key={v} className={'chip ' + (ft === v ? 'on' : '')} onClick={() => setFt(v)}>{l}</span>)}</div><Link className="btn sm" to="/explore">View all →</Link></div></div></section>
-        <div className="grid g3">{list.slice(0, 6).map((r) => <RestaurantCard key={r._id} r={r} />)}</div>
-      {/* {loading ? (
-  <p className="muted">Loading restaurants</p>
-) : !list.length ? (
-  <p className="muted">No restaurants found in Madurai.</p>
-) : null} */}
+      <div className="grid g3">{list.slice(0, 6).map((r) => <RestaurantCard key={r._id} r={r} />)}</div>
+      {loading ? (
+        <p className="muted">Loading restaurants</p>
+      ) : !list.length ? (
+        <p className="muted">No restaurants found in Madurai.</p>
+      ) : null}
       <section className="section"><h2>Why RoamDine?</h2>
         <div className="grid g2">{[['📍', 'Find nearby restaurants', 'We use your live location to show the closest places with distance and travel time.'], ['🪑', 'Easy table booking', 'Pick date, time and guests, then choose your exact table from the seating blueprint.'], ['⚡', 'Real-time availability', 'See free slots, menu, desserts, soft drinks and fresh juices before you go.']].map(([i, t, d]) => <div key={t} className="card feature"><div className="ic">{i}</div><div><h3>{t}</h3><span className="muted">{d}</span></div></div>)}</div>
       </section>
